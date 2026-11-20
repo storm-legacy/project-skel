@@ -1,0 +1,70 @@
+# OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editors
+*~
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs and temp
+*.log
+*.tmp
+tmp/
+
+# Build output. Projects keeping source in one of these: add !<dir>/ locally.
+build/
+dist/
+out/
+target/
+node_modules/
+__pycache__/
+
+# Tooling
+mise.local.toml
+.mise.local.toml
+
+# AI tools. All agent config lives in .agents/
+/.agents/settings.local.json
+/.claude
+/CLAUDE.md
+/.codex
+/.gemini
+/GEMINI.md
+/.cursor
+/.cursorrules
+/.cursorignore
+/.windsurf
+/.windsurfrules
+/.cline
+/.clinerules
+/.roo
+/.roomodes
+/.kilocode
+/.continue
+/.aider*
+/.junie
+/.kiro
+/.amazonq
+/.augment
+/.opencode
+/.goose
+/.qwen
+/QWEN.md
+/.crush
+/CRUSH.md
+/WARP.md
+/.trae
+/.github/copilot-instructions.md
+/.github/instructions

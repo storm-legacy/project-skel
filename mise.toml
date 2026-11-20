@@ -1,0 +1,10 @@
+[tasks.init]
+description = "Enable repository git hooks"
+run = "git config core.hooksPath .githooks"
+
+[tasks.init-claude]
+description = "Link Claude Code config to the generic agent files"
+run = [
+  "sh scripts/link.sh .agents .claude",
+  "sh scripts/link.sh AGENTS.md CLAUDE.md",
+]

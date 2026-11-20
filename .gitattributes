@@ -1,0 +1,178 @@
+* text=auto eol=lf
+
+# Docs
+*.md        text diff=markdown
+*.markdown  text diff=markdown
+*.txt       text
+*.rst       text
+*.adoc      text
+*.tex       text diff=tex
+*.bib       text diff=bibtex
+LICENSE     text
+AUTHORS     text
+
+# Config and data
+*.json      text
+*.jsonc     text
+*.yaml      text
+*.yml       text
+*.toml      text
+*.ini       text
+*.cfg       text
+*.conf      text
+*.xml       text
+*.csv       text
+*.tsv       text
+*.sql       text
+*.env       text
+*.properties text
+.editorconfig  text
+.gitattributes text
+.gitignore     text
+
+# Shell (always LF)
+*.sh        text eol=lf diff=bash
+*.bash      text eol=lf diff=bash
+*.zsh       text eol=lf diff=bash
+*.fish      text eol=lf
+.githooks/* text eol=lf
+
+# Windows scripts (must stay CRLF)
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+
+# Source
+*.c         text diff=cpp
+*.h         text diff=cpp
+*.cc        text diff=cpp
+*.cpp       text diff=cpp
+*.cxx       text diff=cpp
+*.hpp       text diff=cpp
+*.cs        text diff=csharp
+*.go        text diff=golang
+*.rs        text diff=rust
+*.py        text diff=python
+*.pyi       text diff=python
+*.rb        text diff=ruby
+*.php       text diff=php
+*.pl        text diff=perl
+*.pm        text diff=perl
+*.java      text diff=java
+*.kt        text diff=kotlin
+*.kts       text diff=kotlin
+*.ex        text diff=elixir
+*.exs       text diff=elixir
+*.f90       text diff=fortran
+*.pas       text diff=pascal
+*.scm       text diff=scheme
+*.m         text diff=objc
+*.js        text
+*.mjs       text
+*.cjs       text
+*.jsx       text
+*.ts        text
+*.tsx       text
+*.vue       text
+*.svelte    text
+*.lua       text
+*.zig       text
+*.swift     text
+*.dart      text
+*.scala     text
+*.hs        text
+*.nix       text
+*.html      text diff=html
+*.htm       text diff=html
+*.css       text diff=css
+*.scss      text diff=css
+*.sass      text
+*.less      text
+*.svg       text
+Dockerfile  text
+Makefile    text
+*.mk        text
+*.cmake     text
+CMakeLists.txt text
+
+# Lockfiles
+*.lock              text -diff linguist-generated
+package-lock.json   text -diff linguist-generated
+pnpm-lock.yaml      text -diff linguist-generated
+go.sum              text -diff linguist-generated
+
+# Images
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.avif      binary
+*.ico       binary
+*.bmp       binary
+*.tif       binary
+*.tiff      binary
+*.psd       binary
+
+# Fonts
+*.ttf       binary
+*.otf       binary
+*.woff      binary
+*.woff2     binary
+*.eot       binary
+
+# Audio and video
+*.mp3       binary
+*.wav       binary
+*.ogg       binary
+*.flac      binary
+*.mp4       binary
+*.mkv       binary
+*.webm      binary
+*.mov       binary
+
+# Archives
+*.zip       binary
+*.tar       binary
+*.gz        binary
+*.tgz       binary
+*.bz2       binary
+*.xz        binary
+*.zst       binary
+*.7z        binary
+*.rar       binary
+*.jar       binary
+
+# Documents
+*.pdf       binary
+*.doc       binary
+*.docx      binary
+*.xls       binary
+*.xlsx      binary
+*.ppt       binary
+*.pptx      binary
+*.odt       binary
+*.ods       binary
+
+# Compiled
+*.o         binary
+*.a         binary
+*.so        binary
+*.dll       binary
+*.exe       binary
+*.class     binary
+*.pyc       binary
+*.wasm      binary
+*.db        binary
+*.sqlite    binary
+
+# Excluded from git archive
+.agents/        export-ignore
+.githooks/      export-ignore
+scripts/        export-ignore
+AGENTS.md       export-ignore
+mise.toml       export-ignore
+.editorconfig   export-ignore
+.gitattributes  export-ignore
+.gitignore      export-ignore

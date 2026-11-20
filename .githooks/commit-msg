@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+max_header=72
+ai_names='claude|anthropic|openai|chatgpt|gpt|copilot|gemini|codex|cursor|aider|devin'
+
+message=$(grep -v '^#' "$1")
+header=$(printf '%s\n' "$message" | head -n 1)
+
+fail() {
+  echo "commit-msg: $1" >&2
+  echo "see CONTRIBUTING.md" >&2
+  exit 1
+}
+
+has_line() {
+  printf '%s\n' "$message" | grep -Eiq "$1"
+}
+
+is_exempt() {
+  case $header in
+    'Merge '* | 'Revert '* | 'fixup! '* | 'squash! '* | 'amend! '*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+check_format() {
+  printf '%s\n' "$header" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ]" ||
+    fail "header must be '<type>(<scope>)!: <subject>', types: $types"
+}
+
+check_subject() {
+  subject=${header#*: }
+  case $subject in
+    [A-Z]*) fail "subject must start lowercase" ;;
+    *.) fail "subject must not end with a period" ;;
+  esac
+}
+
+check_length() {
+  [ "${#header}" -le "$max_header" ] ||
+    fail "header exceeds $max_header characters"
+}
+
+check_attribution() {
+  if has_line "^(assisted|generated)-by:" ||
+    has_line "^co-authored-by:.*($ai_names)" ||
+    has_line "generated (with|by) .*($ai_names)"; then
+    fail "AI attribution is forbidden"
+  fi
+}
+
+check_attribution
+is_exempt && exit 0
+check_format
+check_subject
+check_length
