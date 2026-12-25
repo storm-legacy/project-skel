@@ -12,7 +12,7 @@ Proposed
 
 ## Technology
 
-A policy for choosing and pinning dependencies: the newest stable release at least 14 days old, from a maintained project, with no known vulnerabilities, pinned exactly. The rule is in `.agents/rules/09-dependencies.md`.
+A policy for choosing and pinning dependencies: the newest stable release at least 14 days old, from a maintained project, with no known vulnerabilities, pinned exactly. The rules are AI_07 in `.agents/RULES.md`.
 
 ## Why
 

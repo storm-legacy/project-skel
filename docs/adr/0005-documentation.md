@@ -29,7 +29,7 @@ Docs live next to the code and change in the same commit. A glossary keeps terms
 - Topic files are named `NN-<topic>.md`, with the tens digit grouping a subject, so related files sort together.
 - Every generated file carries a review note until the human author removes it.
 - ADRs start as `Proposed` and are accepted with `mise run adr-accept`.
-- Rules for writing docs are in `.agents/rules/05-docs.md`, `06-glossary.md` and `07-adr.md`.
+- Rules for writing docs are AI_08 to AI_10 in `.agents/RULES.md`.
 
 ## Supersedes
 

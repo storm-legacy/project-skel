@@ -12,7 +12,7 @@ Proposed
 
 ## Technology
 
-`AGENTS.md` as the entry point, with binding rules in `.agents/rules/` and skills in `.agents/skills/`.
+`AGENTS.md` as the entry point, with all binding rules in `.agents/RULES.md` and skills in `.agents/skills/`.
 
 ## Why
 

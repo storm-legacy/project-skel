@@ -12,7 +12,7 @@ Proposed
 
 ## Technology
 
-Conventional Commits, checked by the `commit-msg` hook. The rules are in `.agents/rules/03-commits.md` and `CONTRIBUTING.md`.
+Conventional Commits, checked by the `commit-msg` hook. The rules are AI_04 in `.agents/RULES.md` and in `CONTRIBUTING.md`.
 
 ## Why
 
