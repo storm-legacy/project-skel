@@ -1,7 +1,5 @@
 # ADR-0007: Lint checks on every commit
 
-> **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
-
 ## Status
 
 Proposed

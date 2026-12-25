@@ -1,7 +1,5 @@
 # ADR-0004: Conventional Commits
 
-> **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
-
 ## Status
 
 Proposed
@@ -21,7 +19,6 @@ A fixed commit format makes history readable and lets tools derive versions and 
 ## Alternatives
 
 - Free-form messages - no automation possible.
-- Gitmoji - harder to parse and to read in plain text.
 
 ## Impact
 

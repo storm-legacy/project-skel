@@ -1,7 +1,5 @@
 # ADR-0011: Dependency selection
 
-> **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
-
 ## Status
 
 Proposed
@@ -22,7 +20,6 @@ Most [supply chain attacks](../glossary.md) ship as a new release and are caught
 
 - Always the latest release - exposed to compromised releases before anyone notices.
 - Version ranges - installs change without a commit.
-- Never copy code - forces a dependency for a few lines.
 
 ## Impact
 

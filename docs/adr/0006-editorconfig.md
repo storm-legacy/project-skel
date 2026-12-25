@@ -1,7 +1,5 @@
 # ADR-0006: EditorConfig and LF line endings
 
-> **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
-
 ## Status
 
 Proposed

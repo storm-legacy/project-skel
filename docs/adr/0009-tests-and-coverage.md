@@ -1,7 +1,5 @@
 # ADR-0009: Tests and coverage for new code
 
-> **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
-
 ## Status
 
 Proposed
