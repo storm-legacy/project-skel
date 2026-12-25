@@ -87,4 +87,8 @@ Applies to every tool, library, container image and action the project pins.
 - Alternatives is the only optional section. Remove it when no alternatives were considered, so its absence shows that. Never remove any other section.
 - Keep ADRs short: a few lines per section.
 - List every ADR in `docs/adr/README.md` as `- [ADR-NNNN: <title>](NNNN-<slug>.md) - Proposed`.
-- New ADRs are always `Proposed`. Never change an ADR's status. The human author accepts it with `mise run adr-accept NNNN`, which also marks the ADRs it supersedes.
+- New ADRs are always `Proposed`. Change an ADR's status only when the human author tells you to, and only with `mise run adr-accept NNNN`, which also marks the ADRs it supersedes.
+- `Proposed` ADRs may be changed or removed. Never edit an `Accepted` ADR: to change its decision, write a new ADR that supersedes it. Only `mise run adr-accept` changes an `Accepted` ADR.
+- If the human author asks you to edit an `Accepted` ADR, tell them it breaks this rule and propose a superseding ADR. Edit it only if they confirm. That is usually harmless while the ADR is not pushed yet.
+- An ADR you write needs the human author's decision: accept it, change it, or keep it `Proposed` for later review. Ask before starting the work, or as soon as the need for the ADR comes up during it.
+- If the human author chose to review ADRs later, for example for work running in the background, write them as `Proposed` without asking and list them for review when the work is done.

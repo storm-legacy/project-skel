@@ -48,7 +48,9 @@ Versions come from commit types. Run `mise run release` on `main`, then `git pus
 
 ## Architecture decision records
 
-ADRs in `docs/adr/` start as `Proposed`. After reviewing one, accept it:
+ADRs in `docs/adr/` start as `Proposed`. A `Proposed` ADR may be changed or removed. An `Accepted` ADR is never edited: a change of decision goes into a new ADR that supersedes it. An agent that writes an ADR asks you whether to accept it, change it or keep it `Proposed`. You can instead let it write ADRs as the work goes and review them afterwards, for example when it works in the background.
+
+After reviewing an ADR, accept it:
 
 ```sh
 mise run adr-accept 1
