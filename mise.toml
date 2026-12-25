@@ -1,5 +1,7 @@
 [tools]
+editorconfig-checker = "4.1.0"
 lychee = "0.24.2"
+shellcheck = "0.12.0"
 trivy = "0.77.0"
 
 [tasks.init]
@@ -17,9 +19,17 @@ run = [
 description = "Run every lint:* task"
 depends = ["lint:*"]
 
+[tasks."lint:editorconfig"]
+description = "Check files against .editorconfig"
+run = "git ls-files -co --exclude-standard | xargs editorconfig-checker"
+
 [tasks."lint:links"]
 description = "Check links between files in Markdown"
 run = "git ls-files -co --exclude-standard '*.md' | xargs lychee --offline --no-progress"
+
+[tasks."lint:shell"]
+description = "Check shell scripts with ShellCheck"
+run = "git ls-files -co --exclude-standard '*.sh' '*.bash' '.mise/tasks/*' | xargs shellcheck -x"
 
 [tasks."lint:secrets"]
 description = "Scan files for secrets with Trivy"

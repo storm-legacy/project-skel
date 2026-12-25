@@ -32,7 +32,9 @@ The `commit-msg` hook enforces these rules.
 
 `mise run lint` runs every check, and the `pre-commit` hook runs it before each commit:
 
+- `lint:editorconfig` - files follow `.editorconfig`
 - `lint:links` - links between Markdown files
+- `lint:shell` - shell scripts and mise tasks with ShellCheck
 - `lint:secrets` - secret scan with Trivy
 - `lint:deps` - dependency scan with Trivy, fails on `HIGH` and `CRITICAL` vulnerabilities
 
