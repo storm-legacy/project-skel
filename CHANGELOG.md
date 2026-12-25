@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.0 - 2026-12-25
+
+### Features
+
+- **agents:** cover versioning, git actions, lint and secrets
+- **agents:** add rules agents could only find in full ADRs
+- **test:** add the test task convention and test codes
+
+### Refactoring
+
+- **agents:** write rule codes as AI.NN
+
+### Documentation
+
+- **adr:** list the adr summary check in the lint decision
+- **agents:** load rules automatically and tidy agent docs
+- **plans:** add a roadmap of future features
+- **adr:** drop the review note from adr-0012 after review
+
+### Build
+
+- add lint-staged for checking staged files
+
+### Other
+
+- fill in the license year and copyright holder
 ## v0.1.0 - 2026-12-25
 
 ### Features
