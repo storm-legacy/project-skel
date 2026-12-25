@@ -4,6 +4,7 @@
 
 - **ADR** - architecture decision record. A short file in `docs/adr/` that records one major decision, why it was made and what it changes.
 - **Breaking change** - a change that makes existing use of the project stop working. Marked with `!` after the commit type or a `BREAKING CHANGE:` footer.
+- **CI** - continuous integration: checks that run on a server for every push or pull request, such as a GitHub Actions workflow.
 - **Coverage** - the share of code lines that tests run, measured by the project's coverage tool from a test run.
 - **Dependency scan** - a check of the project's dependencies, read from lockfiles and manifests, against databases of known vulnerabilities. Run by `mise run lint:deps`.
 - **New code** - code added or changed since the baseline SonarQube compares against, such as the previous version. The default quality gate checks only new code.

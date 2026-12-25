@@ -46,7 +46,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 
 ## AI_08 Docs
 
-- Docs live in `docs/`, one folder per kind, such as `guides/` and `adr/`, each with a `README.md` index that links every file with a one-line description. `docs/README.md` links every index and the glossary.
+- Docs live in `docs/`, one folder per kind, such as `guides/`, `adr/` and `plans/`, each with a `README.md` index that links every file with a one-line description. `docs/README.md` links every index and the glossary.
 - Write one topic per file, named `NN-<topic>.md`, and add it to its folder index. The tens digit groups a subject (`10-`, `11-`, then `20-`); `00-` to `09-` are overviews. Indexes, the glossary and ADRs keep their own names.
 - Write short sections in plain words, lists over prose, and link to the glossary instead of redefining terms.
 - Put this notice right under the title of every file in `docs/`. Never remove it, and do not add it back where the human author removed it.

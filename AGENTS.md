@@ -16,7 +16,7 @@ Tools that support imports load both files from the lines below.
 
 - `.agents/RULES.md` - all binding rules, always apply
 - `.agents/skills/` - task-specific skills, load when relevant
-- `docs/` - project documentation: `guides/`, `adr/` and the glossary
+- `docs/` - project documentation: `guides/`, `adr/`, `plans/` and the glossary
 - `.mise/tasks/` - mise tasks written as scripts, listed by `mise tasks`; `pre-commit` and `commit-msg` are also the git hooks, enabled by `mise run init`
 - `.mise/lib/` - shell code shared by tasks
 - `cliff.toml` - versioning and changelog rules used by `mise run release`
