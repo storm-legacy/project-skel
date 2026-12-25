@@ -1,0 +1,11 @@
+#!/bin/sh
+#MISE description="Run the per-file lint checks on staged files only"
+set -eu
+
+staged() {
+  git diff --cached --name-only --diff-filter=ACMR -- "$@"
+}
+
+staged '*.md' | xargs -r lychee --offline --no-progress
+staged '*.sh' '*.bash' '.mise/tasks/*' | xargs -r shellcheck -x
+staged | xargs -r editorconfig-checker

@@ -39,6 +39,8 @@ The `commit-msg` hook enforces these rules.
 - `lint:secrets` - secret scan with Trivy
 - `lint:deps` - dependency scan with Trivy, fails on `HIGH` and `CRITICAL` vulnerabilities
 
+`mise run lint-staged` runs the link, shell and EditorConfig checks on staged files only.
+
 Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
 
 A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.md](docs/guides/10-sonarqube.md) to set it up.
