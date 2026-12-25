@@ -10,7 +10,7 @@ Proposed
 
 ## Technology
 
-`mise run lint` runs every `lint:*` task: lychee for Markdown links, ShellCheck for scripts, editorconfig-checker for formatting, and Trivy for secrets and vulnerable dependencies.
+`mise run lint` runs every `lint:*` task: lychee for Markdown links, ShellCheck for scripts, editorconfig-checker for formatting, a check that the ADR summary matches the ADR files, and Trivy for secrets and vulnerable dependencies.
 
 ## Why
 
