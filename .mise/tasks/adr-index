@@ -1,0 +1,12 @@
+#!/bin/sh
+#MISE description="Write the ADR summary in docs/adr/README.md from the ADR files"
+#USAGE flag "--check" help="Fail when the summary is out of date instead of writing it"
+set -eu
+
+. .mise/lib/adr.sh
+
+if [ "${1:-}" = --check ]; then
+  check_index
+else
+  write_index
+fi

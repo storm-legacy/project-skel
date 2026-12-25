@@ -25,6 +25,10 @@ run = [
 description = "Run every lint:* task"
 depends = ["lint:*"]
 
+[tasks."lint:adr"]
+description = "Check that the ADR summary matches the ADR files"
+run = ".mise/tasks/adr-index --check"
+
 [tasks."lint:editorconfig"]
 description = "Check files against .editorconfig"
 run = "git ls-files -co --exclude-standard | xargs editorconfig-checker"

@@ -81,12 +81,12 @@ Applies to every tool, library, container image and action the project pins.
 
 ## AI_10 Architecture decision records
 
-- Read every ADR in `docs/adr/` before doing any work. `Accepted` and `Proposed` ADRs describe the project as it is and are binding; ignore `Superseded` ones.
+- Before doing any work, read `docs/adr/README.md`, the summary of every ADR. Open a full ADR only when you need details the summary does not give. `Accepted` and `Proposed` ADRs describe the project as it is and are binding; ignore `Superseded` ones.
 - Every major decision (technology, architecture, convention) has an ADR in `docs/adr/NNNN-<slug>.md`, numbered in sequence.
 - Always copy `docs/adr/template.md` and fill every section. Never add, rename or reorder sections. Write `None` where nothing applies.
 - Alternatives is the only optional section. Remove it when no alternatives were considered, so its absence shows that. Never remove any other section.
 - Keep ADRs short: a few lines per section.
-- List every ADR in `docs/adr/README.md` as `- [ADR-NNNN: <title>](NNNN-<slug>.md) - Proposed`.
+- `docs/adr/README.md` is generated. Run `mise run adr-index` after writing, changing or removing an ADR, and never edit the summary by hand.
 - New ADRs are always `Proposed`. Change an ADR's status only when the human author tells you to, and only with `mise run adr-accept NNNN`, which also marks the ADRs it supersedes.
 - `Proposed` ADRs may be changed or removed. Never edit an `Accepted` ADR: to change its decision, write a new ADR that supersedes it. Only `mise run adr-accept` changes an `Accepted` ADR.
 - If the human author asks you to edit an `Accepted` ADR, tell them it breaks this rule and propose a superseding ADR. Edit it only if they confirm. That is usually harmless while the ADR is not pushed yet.

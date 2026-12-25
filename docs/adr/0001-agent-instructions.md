@@ -25,7 +25,7 @@ Every AI tool reads the same instructions, so switching or mixing tools does not
 
 - Tool config is linked to the shared files, e.g. `mise run init-claude` links `.claude` and `CLAUDE.md`.
 - Tool-specific folders are git-ignored.
-- Agents must read every rule and every ADR before working.
+- Agents must read every rule and the ADR summary before working.
 
 ## Supersedes
 

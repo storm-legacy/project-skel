@@ -3,26 +3,13 @@
 #USAGE arg "<number>" help="ADR number, e.g. 1 or 0001, or all for every Proposed ADR"
 set -eu
 
-index=docs/adr/README.md
-adr_dir=docs/adr
-note='^> \*\*Note:\*\* This document was generated automatically'
+. .mise/lib/adr.sh
 
-fail() {
-  echo "maintain: $1" >&2
-  exit 1
-}
+note_pattern='^> \*\*Note:\*\* This document was generated automatically'
 
 edit() {
   sed "$2" "$1" >"$1.tmp"
   mv "$1.tmp" "$1"
-}
-
-section() {
-  awk -v heading="## $2" '
-    $0 == heading { found = 1; next }
-    found && /^#/ { exit }
-    found && NF { print; exit }
-  ' "$1"
 }
 
 set_section() {
@@ -40,13 +27,8 @@ find_adr() {
   echo "$1"
 }
 
-adr_id() {
-  basename "$1" | cut -c1-4
-}
-
 mark_status() {
   set_section "$1" Status "$2"
-  edit "$index" "s|^\(- \[ADR-$(adr_id "$1"): .*\]([^)]*)\) - .*\$|\1 - $2|"
 }
 
 superseded_ids() {
@@ -68,7 +50,7 @@ accept_adr() {
 
   mark_status "$file" Accepted
   set_section "$file" Date "$(date +%F)"
-  edit "$file" "/$note/{N;d;}"
+  edit "$file" "/$note_pattern/{N;d;}"
 
   for old_id in $(superseded_ids "$file"); do
     mark_status "$(find_adr "$old_id")" "Superseded by ADR-$id"
@@ -100,6 +82,7 @@ main() {
   else
     accept_adr "$1"
   fi
+  write_index
 }
 
 main "$@"

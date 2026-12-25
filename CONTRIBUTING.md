@@ -32,6 +32,7 @@ The `commit-msg` hook enforces these rules.
 
 `mise run lint` runs every check, and the `pre-commit` hook runs it before each commit:
 
+- `lint:adr` - the ADR summary in `docs/adr/README.md` matches the ADR files
 - `lint:editorconfig` - files follow `.editorconfig`
 - `lint:links` - links between Markdown files
 - `lint:shell` - shell scripts and mise tasks with ShellCheck
@@ -57,7 +58,7 @@ mise run adr-accept 1
 mise run adr-accept all  # every Proposed ADR
 ```
 
-This sets the status to `Accepted`, updates the date, removes the review note and marks every ADR listed under **Supersedes** as superseded, in the ADR files and in `docs/adr/README.md`.
+This sets the status to `Accepted`, updates the date, removes the review note and marks every ADR listed under **Supersedes** as superseded, in the ADR files, then regenerates the summary in `docs/adr/README.md`. After writing, changing or removing an ADR, run `mise run adr-index`.
 
 ## Ownership
 

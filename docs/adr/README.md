@@ -2,16 +2,18 @@
 
 > **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
 
-New ADRs start from [the template](template.md).
+Summary of every ADR, generated from the ADR files by `mise run adr-index`. Do not edit it by hand. New ADRs start from [the template](template.md).
 
-- [ADR-0001: Tool-agnostic agent instructions](0001-agent-instructions.md) - Proposed
-- [ADR-0002: mise for tools and tasks](0002-mise.md) - Proposed
-- [ADR-0003: POSIX shell for scripts](0003-posix-shell.md) - Proposed
-- [ADR-0004: Conventional Commits](0004-conventional-commits.md) - Proposed
-- [ADR-0005: Documentation, glossary and ADRs in docs](0005-documentation.md) - Proposed
-- [ADR-0006: EditorConfig and LF line endings](0006-editorconfig.md) - Proposed
-- [ADR-0007: Lint checks on every commit](0007-lint-on-commit.md) - Proposed
-- [ADR-0008: Optional SonarQube scan](0008-sonarqube.md) - Proposed
-- [ADR-0009: Tests and coverage for new code](0009-tests-and-coverage.md) - Proposed
-- [ADR-0010: Versioning and releases from commits](0010-versioning.md) - Proposed
-- [ADR-0011: Dependency selection](0011-dependencies.md) - Proposed
+| ADR | Name | Status | Decision |
+|---|---|---|---|
+| [ADR-0001](0001-agent-instructions.md) | Tool-agnostic agent instructions | Proposed | `AGENTS.md` as the entry point, with all binding rules in `.agents/RULES.md` and skills in `.agents/skills/`. |
+| [ADR-0002](0002-mise.md) | mise for tools and tasks | Proposed | mise pins every tool in `mise.toml` and runs tasks from `mise.toml` and `.mise/tasks/`. |
+| [ADR-0003](0003-posix-shell.md) | POSIX shell for scripts | Proposed | POSIX `sh` for every task, hook and helper script. |
+| [ADR-0004](0004-conventional-commits.md) | Conventional Commits | Proposed | Conventional Commits, checked by the `commit-msg` hook. The rules are AI_04 in `.agents/RULES.md` and in `CONTRIBUTING.md`. |
+| [ADR-0005](0005-documentation.md) | Documentation, glossary and ADRs in docs | Proposed | Markdown in `docs/`, grouped into one folder per kind of document, such as `docs/guides/` and `docs/adr/`. Each folder has a `README.md` index, `docs/README.md` links the indexes, and `docs/glossary.md` holds the terms. |
+| [ADR-0006](0006-editorconfig.md) | EditorConfig and LF line endings | Proposed | `.editorconfig` for indentation and whitespace, `.gitattributes` for line endings, checked by editorconfig-checker. |
+| [ADR-0007](0007-lint-on-commit.md) | Lint checks on every commit | Proposed | `mise run lint` runs every `lint:*` task: lychee for Markdown links, ShellCheck for scripts, editorconfig-checker for formatting, and Trivy for secrets and vulnerable dependencies. |
+| [ADR-0008](0008-sonarqube.md) | Optional SonarQube scan | Proposed | SonarQube, run with `sonar-scanner-cli` through `mise run sonar`, with results printed by `mise run sonar-issues`. |
+| [ADR-0009](0009-tests-and-coverage.md) | Tests and coverage for new code | Proposed | Tests for all new and changed code, with coverage of new code meeting the SonarQube quality gate, or 80% without a server. The rules are AI_06 in `.agents/RULES.md`. |
+| [ADR-0010](0010-versioning.md) | Versioning and releases from commits | Proposed | Semantic versions kept only as annotated `vX.Y.Z` git tags, computed by git-cliff from Conventional Commits and released with `mise run release`, which also writes `CHANGELOG.md`. |
+| [ADR-0011](0011-dependencies.md) | Dependency selection | Proposed | A policy for choosing and pinning dependencies: the newest stable release at least 14 days old, from a maintained project, with no known vulnerabilities, pinned exactly. The rules are AI_07 in `.agents/RULES.md`. |
