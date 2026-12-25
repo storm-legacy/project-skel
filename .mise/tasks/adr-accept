@@ -1,6 +1,6 @@
 #!/bin/sh
-#MISE description="Accept a proposed ADR after review"
-#USAGE arg "<number>" help="ADR number, e.g. 1 or 0001"
+#MISE description="Accept a proposed ADR, or all of them, after review"
+#USAGE arg "<number>" help="ADR number, e.g. 1 or 0001, or all for every Proposed ADR"
 set -eu
 
 index=docs/adr/README.md
@@ -54,7 +54,6 @@ superseded_ids() {
 }
 
 accept_adr() {
-  [ $# -eq 1 ] || fail "usage: mise run adr-accept <number>"
   case $1 in
     '' | *[!0-9]*) fail "ADR number must be digits, got '$1'" ;;
   esac
@@ -78,4 +77,29 @@ accept_adr() {
   echo "accepted: ADR-$id"
 }
 
-accept_adr "$@"
+proposed_ids() {
+  for file in "$adr_dir"/[0-9][0-9][0-9][0-9]-*.md; do
+    if [ "$(section "$file" Status)" = Proposed ]; then
+      adr_id "$file"
+    fi
+  done
+}
+
+accept_all() {
+  ids=$(proposed_ids)
+  [ -n "$ids" ] || fail "no Proposed ADRs"
+  for id in $ids; do
+    accept_adr "$id"
+  done
+}
+
+main() {
+  [ $# -eq 1 ] || fail "usage: mise run adr-accept <number|all>"
+  if [ "$1" = all ]; then
+    accept_all
+  else
+    accept_adr "$1"
+  fi
+}
+
+main "$@"

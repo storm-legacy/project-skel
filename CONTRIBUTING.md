@@ -54,6 +54,7 @@ After reviewing an ADR, accept it:
 
 ```sh
 mise run adr-accept 1
+mise run adr-accept all  # every Proposed ADR
 ```
 
 This sets the status to `Accepted`, updates the date, removes the review note and marks every ADR listed under **Supersedes** as superseded, in the ADR files and in `docs/adr/README.md`.
