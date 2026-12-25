@@ -5,6 +5,24 @@ run = "git config core.hooksPath .githooks"
 [tasks.init-claude]
 description = "Link Claude Code config to the generic agent files"
 run = [
-  "sh scripts/link.sh .agents .claude",
-  "sh scripts/link.sh AGENTS.md CLAUDE.md",
+  "sh scripts/maintain.sh link .agents .claude",
+  "sh scripts/maintain.sh link AGENTS.md CLAUDE.md",
 ]
+
+[tasks.lint]
+description = "Run every lint:* task on the working tree"
+depends = ["lint:*"]
+
+[tasks."lint:docs"]
+description = "Check Markdown, links and project rules"
+run = "sh scripts/maintain.sh check"
+
+[tasks.pre-commit]
+description = "Run lint, then check the staged docs, used by the pre-commit hook"
+depends = ["lint"]
+run = "sh scripts/maintain.sh check-staged"
+
+[tasks.adr-accept]
+description = "Accept a proposed ADR after review"
+usage = 'arg "<number>" help="ADR number, e.g. 1 or 0001"'
+run = 'sh scripts/maintain.sh adr-accept "$usage_number"'
