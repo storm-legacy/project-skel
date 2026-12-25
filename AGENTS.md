@@ -11,8 +11,7 @@ You MUST read every file in `.agents/rules/` before doing any work in this repos
 - `.agents/rules/` - binding rules, always apply
 - `.agents/skills/` - task-specific skills, load when relevant
 - `docs/` - project documentation, glossary and ADRs
-- `.githooks/` - git hooks, enabled by `mise run init`
-- `scripts/` - helper scripts used by mise tasks
+- `.mise/tasks/` - mise tasks written as scripts; `pre-commit` and `commit-msg` are also the git hooks, enabled by `mise run init`
 
 ## Ownership
 

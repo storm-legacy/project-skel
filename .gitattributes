@@ -35,7 +35,7 @@ AUTHORS     text
 *.bash      text eol=lf diff=bash
 *.zsh       text eol=lf diff=bash
 *.fish      text eol=lf
-.githooks/* text eol=lf
+.mise/tasks/* text eol=lf
 
 # Windows scripts (must stay CRLF)
 *.bat       text eol=crlf
@@ -169,8 +169,7 @@ go.sum              text -diff linguist-generated
 
 # Excluded from git archive
 .agents/        export-ignore
-.githooks/      export-ignore
-scripts/        export-ignore
+.mise/          export-ignore
 AGENTS.md       export-ignore
 mise.toml       export-ignore
 .editorconfig   export-ignore

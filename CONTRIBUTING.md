@@ -7,15 +7,6 @@ mise run init         # enable git hooks
 mise run init-claude  # optional: link Claude Code to the agent files
 ```
 
-## Checks
-
-```sh
-mise run lint        # every lint:* task on the working tree
-mise run pre-commit  # lint, then the staged docs; run by the pre-commit hook
-```
-
-`lint:docs` checks Markdown, links and project rules with `scripts/maintain.sh`. Add a `lint:<name>` task to `mise.toml` for each language or tool, and both commands pick it up.
-
 ## Commit messages
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/):

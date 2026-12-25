@@ -1,4 +1,6 @@
 #!/bin/sh
+#MISE description="Validate a commit message file"
+#USAGE arg "<file>" help="Path to the commit message, e.g. .git/COMMIT_EDITMSG"
 set -eu
 
 types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'

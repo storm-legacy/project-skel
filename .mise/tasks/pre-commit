@@ -1,0 +1,5 @@
+#!/bin/sh
+#MISE description="Run lint before a commit, used as the git pre-commit hook"
+set -eu
+
+exec mise run -q lint

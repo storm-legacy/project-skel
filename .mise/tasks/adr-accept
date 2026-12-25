@@ -1,0 +1,81 @@
+#!/bin/sh
+#MISE description="Accept a proposed ADR after review"
+#USAGE arg "<number>" help="ADR number, e.g. 1 or 0001"
+set -eu
+
+toc=docs/README.md
+adr_dir=docs/adr
+note='^> \*\*Note:\*\* This document was generated automatically'
+
+fail() {
+  echo "maintain: $1" >&2
+  exit 1
+}
+
+edit() {
+  sed "$2" "$1" >"$1.tmp"
+  mv "$1.tmp" "$1"
+}
+
+section() {
+  awk -v heading="## $2" '
+    $0 == heading { found = 1; next }
+    found && /^#/ { exit }
+    found && NF { print; exit }
+  ' "$1"
+}
+
+set_section() {
+  awk -v heading="## $2" -v value="$3" '
+    $0 == heading { found = 1; print; next }
+    found && NF { print value; found = 0; next }
+    { print }
+  ' "$1" >"$1.tmp"
+  mv "$1.tmp" "$1"
+}
+
+find_adr() {
+  set -- "$adr_dir/$1"-*.md
+  [ -f "$1" ] || fail "no file matches $1"
+  echo "$1"
+}
+
+adr_id() {
+  basename "$1" | cut -c1-4
+}
+
+mark_status() {
+  set_section "$1" Status "$2"
+  edit "$toc" "s|^\(- \[ADR-$(adr_id "$1"): .*\](adr/[^)]*)\) - .*\$|\1 - $2|"
+}
+
+superseded_ids() {
+  section "$1" Supersedes | grep -o 'ADR-[0-9]\{4\}' | sed 's/ADR-//' || true
+}
+
+accept_adr() {
+  [ $# -eq 1 ] || fail "usage: mise run adr-accept <number>"
+  case $1 in
+    '' | *[!0-9]*) fail "ADR number must be digits, got '$1'" ;;
+  esac
+
+  id=$(printf '%04d' "$(echo "$1" | sed 's/^0*//')")
+  file=$(find_adr "$id")
+  [ "$(section "$file" Status)" = Proposed ] || fail "ADR-$id is not Proposed"
+  for old_id in $(superseded_ids "$file"); do
+    [ "$(section "$(find_adr "$old_id")" Status)" = Accepted ] ||
+      fail "ADR-$id supersedes ADR-$old_id, which is not Accepted"
+  done
+
+  mark_status "$file" Accepted
+  set_section "$file" Date "$(date +%F)"
+  edit "$file" "/$note/{N;d;}"
+
+  for old_id in $(superseded_ids "$file"); do
+    mark_status "$(find_adr "$old_id")" "Superseded by ADR-$id"
+  done
+
+  echo "accepted: ADR-$id"
+}
+
+accept_adr "$@"
