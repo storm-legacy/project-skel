@@ -1,3 +1,6 @@
+[tools]
+lychee = "0.24.2"
+
 [tasks.init]
 description = "Use the hook tasks in .mise/tasks as git hooks"
 run = "git config core.hooksPath .mise/tasks"
@@ -10,5 +13,9 @@ run = [
 ]
 
 [tasks.lint]
-description = "Run linters and checks, extend with the project's tools"
-run = "echo 'lint: no checks configured'"
+description = "Run every lint:* task"
+depends = ["lint:*"]
+
+[tasks."lint:links"]
+description = "Check links between files in Markdown"
+run = "git ls-files -co --exclude-standard '*.md' | xargs lychee --offline --no-progress"

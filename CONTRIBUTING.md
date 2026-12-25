@@ -3,6 +3,7 @@
 ## Setup
 
 ```sh
+mise install          # install dependencies
 mise run init         # enable git hooks
 mise run init-claude  # optional: link Claude Code to the agent files
 ```
