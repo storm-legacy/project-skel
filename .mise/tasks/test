@@ -1,0 +1,13 @@
+#!/bin/sh
+#MISE description="Run every test:* task, writing coverage reports to coverage/"
+set -eu
+
+. .mise/lib/tests.sh
+
+if ! has_test_tasks; then
+  echo "test: no tests configured, add a test:* task, see docs/guides/30-testing.md" >&2
+  exit 1
+fi
+
+reset_coverage
+exec mise run 'test:*'

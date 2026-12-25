@@ -36,6 +36,7 @@ The `commit-msg` hook enforces these rules.
 - `lint:editorconfig` - files follow `.editorconfig`
 - `lint:links` - links between Markdown files
 - `lint:shell` - shell scripts and mise tasks with ShellCheck
+- `lint:test-codes` - test codes match the registry in `docs/tests/README.md`
 - `lint:secrets` - secret scan with Trivy
 - `lint:deps` - dependency scan with Trivy, fails on `HIGH` and `CRITICAL` vulnerabilities
 
@@ -44,6 +45,10 @@ The `commit-msg` hook enforces these rules.
 Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
 
 A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.md](docs/guides/10-sonarqube.md) to set it up.
+
+## Tests
+
+`mise run test` runs every `test:*` task and writes coverage reports to `coverage/`. The `pre-push` hook runs it before each push. The template has no tests; see [docs/guides/30-testing.md](docs/guides/30-testing.md) to add a runner and to use test codes.
 
 ## Releases
 

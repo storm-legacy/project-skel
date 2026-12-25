@@ -1,0 +1,12 @@
+#!/bin/sh
+#MISE description="Run the tests before a push, used as the git pre-push hook"
+set -eu
+
+. .mise/lib/tests.sh
+
+if ! has_test_tasks; then
+  echo "pre-push: no tests configured, pushing without tests" >&2
+  exit 0
+fi
+
+exec mise run -q test

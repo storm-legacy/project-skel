@@ -13,3 +13,4 @@
 - **Secret scan** - a check of the files git would commit for credentials, keys and tokens. Run by `mise run lint:secrets`.
 - **Security hotspot** - code SonarQube marks for manual security review. Unlike an issue, it is not a confirmed problem until someone reviews it.
 - **Supply chain attack** - an attack that ships malicious code through a dependency, for example a compromised release of a tool or library.
+- **Test code** - a code such as `T.SEC.01` that names one requirement in `docs/tests/README.md`. Tests that check the requirement carry it in their name.

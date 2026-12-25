@@ -41,6 +41,10 @@ run = "git ls-files -co --exclude-standard '*.md' | xargs lychee --offline --no-
 description = "Check shell scripts with ShellCheck"
 run = "git ls-files -co --exclude-standard '*.sh' '*.bash' '.mise/tasks/*' | xargs shellcheck -x"
 
+[tasks."lint:test-codes"]
+description = "Check test codes against the registry in docs/tests/README.md"
+run = ".mise/tasks/test-codes"
+
 [tasks."lint:secrets"]
 description = "Scan files for secrets with Trivy"
 run = ".mise/tasks/trivy-fs --scanners secret"

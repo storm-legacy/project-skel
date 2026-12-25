@@ -1,0 +1,31 @@
+# Testing
+
+The template ships no test runner. Each project adds its own, following the convention below. See [ADR-0012](../adr/0012-test-convention.md).
+
+## Test tasks
+
+- Add each suite as a `test:*` task in `mise.toml`, such as `test:unit` or `test:integration`. `mise run test` runs them all.
+- `mise run test` fails with "no tests configured" until the first `test:*` task exists.
+- Each task writes its [coverage](../glossary.md) report under the git-ignored `coverage/` folder, which `mise run test` empties first.
+- Write the report in the format SonarQube reads for that language, and set its path in `sonar-project.properties`.
+- Each task fails below 80% coverage, using its runner's threshold option.
+
+## When tests run
+
+- The `pre-push` hook runs `mise run test`, so untested code does not leave your machine.
+- `mise run sonar` runs `mise run test` first, so the uploaded coverage matches the scanned code.
+- While no `test:*` task exists, both skip the tests with a notice.
+- `mise run lint` and the `pre-commit` hook do not run tests, so commits stay fast.
+
+## Test codes
+
+- A test that checks a requirement carries the requirement's [test code](../glossary.md) in its name. Small tests of helpers need no code.
+- Write `T.SEC.01` in text names, as used by runners such as Vitest, Jest, Go subtests, RSpec and pytest ids.
+- Write `T_SEC_01` in function names, where dots are not allowed.
+- Several tests may carry the same code.
+- Add a new requirement to [the registry](../tests/README.md) with the next free number in its category and status `Active`.
+- Mark a dropped requirement `Retired` instead of deleting it. Codes are never changed or reused.
+
+## Choosing a runner
+
+Pick a popular, actively maintained and stable runner and coverage tool used by large projects in the language, and pin it as any other dependency. Ask the human author when the choice is unclear.

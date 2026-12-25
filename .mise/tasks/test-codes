@@ -1,0 +1,73 @@
+#!/bin/sh
+#MISE description="Check test codes against the registry in docs/tests/README.md"
+#MISE hide=true
+set -eu
+
+registry=docs/tests/README.md
+code_pattern='T[._][A-Z]+[._][0-9]{2,}'
+problems=0
+
+report() {
+  echo "test-codes: $1" >&2
+  problems=$((problems + 1))
+}
+
+section_rows() {
+  awk -v heading="## $1" '
+    $0 == heading { found = 1; next }
+    /^## / { found = 0 }
+    found && /^\| / && !/^\| *(Category|Code) *\|/
+  ' "$registry"
+}
+
+column() {
+  cut -d '|' -f "$1" | sed 's/^ *//; s/ *$//'
+}
+
+categories() {
+  section_rows Categories | column 2
+}
+
+registry_codes() {
+  section_rows Codes | column 2
+}
+
+active_codes() {
+  section_rows Codes | awk -F '|' '
+    { code = $2; status = $4; gsub(/ /, "", code); gsub(/ /, "", status) }
+    status == "Active" { print code }
+  '
+}
+
+used_codes() {
+  git ls-files -co --exclude-standard -- ':!*.md' | xargs -r grep -ohIE "$code_pattern" 2>/dev/null | tr '_' '.' | sort -u
+}
+
+check_registry() {
+  for code in $(registry_codes); do
+    category=$(echo "$code" | cut -d . -f 2)
+    echo "$code" | grep -qE '^T\.[A-Z]+\.[0-9]{2,}$' || report "$code in $registry is not T.<CATEGORY>.<NN>"
+    categories | grep -qx "$category" || report "$code in $registry uses unknown category $category"
+  done
+  for code in $(registry_codes | sort | uniq -d); do
+    report "$code is listed more than once in $registry"
+  done
+}
+
+check_used() {
+  for code in $(used_codes); do
+    registry_codes | grep -qxF "$code" || report "$code is used in tests but missing from $registry"
+  done
+}
+
+check_tested() {
+  used=$(used_codes)
+  for code in $(active_codes); do
+    echo "$used" | grep -qxF "$code" || report "$code is Active in $registry but no test uses it"
+  done
+}
+
+check_registry
+check_used
+check_tested
+[ "$problems" -eq 0 ] || exit 1

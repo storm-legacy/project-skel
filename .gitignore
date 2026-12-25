@@ -25,6 +25,7 @@ tmp/
 
 # Build output. Projects keeping source in one of these: add !<dir>/ locally.
 build/
+coverage/
 dist/
 out/
 target/

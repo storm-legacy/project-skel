@@ -32,10 +32,11 @@ Binding rules for AI agents in this repository. They override your defaults.
 
 ## AI_06 Tests
 
-- Write tests for new and changed code in the same change.
-- Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar` and `mise run sonar-issues`, even when the gate skips the condition for a small change. Without SonarQube, keep it at 80% or more.
-- Point SonarQube at the project's coverage report in `sonar-project.properties`.
-- The repository's own tooling, such as `.mise/` tasks, hooks and helpers, may be left out of tests and coverage. Exclude it from SonarQube with `sonar.coverage.exclusions` in `sonar-project.properties`.
+- Write tests for new and changed code in the same change. The repository's own tooling, such as `.mise/` tasks, hooks and helpers, may be left out of tests and coverage; exclude it from SonarQube with `sonar.coverage.exclusions`.
+- Add each suite as a `test:*` task, which `mise run test` runs. It writes its coverage report under `coverage/`, in the format SonarQube reads for the language with the path set in `sonar-project.properties`, and fails below 80% coverage.
+- Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar`, which runs the tests first, and `mise run sonar-issues`, even when the gate skips the condition for a small change.
+- A test that checks a requirement carries the requirement's code from `docs/tests/README.md` in its name: `T.SEC.01` in text names, `T_SEC_01` in function names. Add a new requirement there with the next free number in its category; mark a dropped one `Retired` and never reuse its code.
+- Before choosing a test runner or coverage tool, research the popular, actively maintained, stable options used by large projects, and ask the human author when unsure.
 
 ## AI_07 Dependencies
 
@@ -46,7 +47,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 
 ## AI_08 Docs
 
-- Docs live in `docs/`, one folder per kind, such as `guides/`, `adr/` and `plans/`, each with a `README.md` index that links every file with a one-line description. `docs/README.md` links every index and the glossary.
+- Docs live in `docs/`, one folder per kind, such as `guides/`, `adr/`, `plans/` and `tests/`, each with a `README.md` index that links every file with a one-line description. `docs/README.md` links every index and the glossary.
 - Write one topic per file, named `NN-<topic>.md`, and add it to its folder index. The tens digit groups a subject (`10-`, `11-`, then `20-`); `00-` to `09-` are overviews. Indexes, the glossary and ADRs keep their own names.
 - Write short sections in plain words, lists over prose, and link to the glossary instead of redefining terms.
 - Put this notice right under the title of every file in `docs/`. Never remove it, and do not add it back where the human author removed it.

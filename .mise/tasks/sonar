@@ -1,9 +1,19 @@
 #!/bin/sh
-#MISE description="Run a SonarQube scan, needs SONAR_HOST_URL and SONAR_TOKEN"
+#MISE description="Run the tests, then a SonarQube scan; needs SONAR_HOST_URL and SONAR_TOKEN"
 #MISE tools={sonar-scanner-cli="8.5.0.16571"}
 set -eu
 
 . .mise/lib/sonar.sh
+. .mise/lib/tests.sh
+
+run_tests() {
+  if has_test_tasks; then
+    mise run test
+  else
+    echo "sonar: no tests configured, scanning without coverage" >&2
+  fi
+}
 
 check_sonar_settings
+run_tests
 exec sonar-scanner "$@"
