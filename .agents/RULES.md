@@ -27,18 +27,21 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Applies to all code, including scripts and tasks.
 - Write simple code a human can follow with little effort: small units, one responsibility each, easy to extend.
 - Prefer clear names over comments. Comment only a non-obvious why, never what the code does or what you changed.
-- Never hard-wrap Markdown: one line per paragraph, list item and blockquote.
+- Write scripts and tasks in POSIX `sh`, with code shared by tasks in `.mise/lib/`.
+- Never hard-wrap Markdown: one line per paragraph, list item and blockquote. Indent by multiples of two spaces, so never nest a code block under a numbered list item.
 
 ## AI_06 Tests
 
 - Write tests for new and changed code in the same change.
 - Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar` and `mise run sonar-issues`, even when the gate skips the condition for a small change. Without SonarQube, keep it at 80% or more.
+- Point SonarQube at the project's coverage report in `sonar-project.properties`.
 
 ## AI_07 Dependencies
 
 - Write simple logic yourself instead of adding a dependency. You may copy code from a dependency under an MIT-compatible license, such as MIT, BSD, ISC or Apache-2.0, keeping its copyright notice. Never copy GPL, LGPL, AGPL, MPL, SSPL, BUSL or unlicensed code.
 - Pin every tool, library, image and action to the newest stable release that is at least 14 days old, comes from a project with a release or commit in the last 12 months, has no known vulnerabilities, and is downloaded from the official source with checksum or signature checks where supported. If it fails a check, pin the newest older release that passes.
 - Never pin pre-releases, nightly builds, `latest`, branches or version ranges.
+- Pin tools in `[tools]` of `mise.toml`, or on the task with `#MISE tools=` when only one opt-in task uses them.
 
 ## AI_08 Docs
 
@@ -58,13 +61,17 @@ Binding rules for AI agents in this repository. They override your defaults.
 ## AI_10 Architecture decision records
 
 - Before any work, read the ADR summary in `docs/adr/README.md`. Open a full ADR only for details. `Accepted` and `Proposed` ADRs are binding; `Superseded` ones are not.
-- Record every major decision (technology, architecture, convention) as `docs/adr/NNNN-<slug>.md` with the next free number, copied from `docs/adr/template.md`, a few lines per section. Keep every section, writing `None` where nothing applies, except Alternatives, which you leave out when none were considered. Then run `mise run adr-index`; never edit the summary by hand.
+- Record every major decision (technology, architecture, convention) as `docs/adr/NNNN-<slug>.md` with the next free number, copied from `docs/adr/template.md`, a few lines per section. Keep every section, writing `None` where nothing applies, except Alternatives, which you leave out when none were considered. Then run `mise run adr-index`.
 - Ask the human author to accept, change or keep `Proposed` each ADR you write, before starting the work or as soon as the need comes up. If they chose to review later, write ADRs as `Proposed` without asking and list them when done.
 - `Proposed` ADRs may be changed or removed. `Accepted` ADRs are only superseded by a new ADR: if asked to edit one, warn that it breaks this rule and edit only if they confirm, which is usually fine before it is pushed. Change a status only with `mise run adr-accept`, and only when told to.
 
 ## AI_11 Checks
 
-- Run `mise run lint` before finishing a change and fix what it reports. List the project's tasks with `mise tasks` and use them instead of doing their job by hand.
+- Run `mise run lint` before finishing a change and fix what it reports. `mise run lint-staged` checks only staged files.
+- Use the project's tasks, listed by `mise tasks`, instead of doing their job by hand. Run them with `mise run`, not directly.
+- Add every new check as a `lint:*` task, so `mise run lint` and the `pre-commit` hook run it.
+- Never edit generated files by hand: `mise run release` writes `CHANGELOG.md` and `mise run adr-index` writes `docs/adr/README.md`.
+- Add a Trivy finding to `.trivyignore` only after the human author has reviewed it.
 
 ## AI_12 Secrets
 
