@@ -11,3 +11,4 @@
 - **Release** - a version of the project: an annotated `vX.Y.Z` tag on `main` and its section in `CHANGELOG.md`. Created by `mise run release`.
 - **Secret scan** - a check of the files git would commit for credentials, keys and tokens. Run by `mise run lint:secrets`.
 - **Security hotspot** - code SonarQube marks for manual security review. Unlike an issue, it is not a confirmed problem until someone reviews it.
+- **Supply chain attack** - an attack that ships malicious code through a dependency, for example a compromised release of a tool or library.
