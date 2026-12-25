@@ -3,7 +3,7 @@
 #USAGE arg "<number>" help="ADR number, e.g. 1 or 0001"
 set -eu
 
-toc=docs/README.md
+index=docs/adr/README.md
 adr_dir=docs/adr
 note='^> \*\*Note:\*\* This document was generated automatically'
 
@@ -46,7 +46,7 @@ adr_id() {
 
 mark_status() {
   set_section "$1" Status "$2"
-  edit "$toc" "s|^\(- \[ADR-$(adr_id "$1"): .*\](adr/[^)]*)\) - .*\$|\1 - $2|"
+  edit "$index" "s|^\(- \[ADR-$(adr_id "$1"): .*\]([^)]*)\) - .*\$|\1 - $2|"
 }
 
 superseded_ids() {

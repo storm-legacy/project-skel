@@ -4,7 +4,7 @@ properties=sonar-project.properties
 
 fail() {
   echo "sonar: $1" >&2
-  echo "see docs/sonarqube.md" >&2
+  echo "see docs/guides/10-sonarqube.md" >&2
   exit 1
 }
 

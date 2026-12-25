@@ -40,7 +40,7 @@ The `commit-msg` hook enforces these rules.
 
 Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
 
-A SonarQube scan is available but off by default. See [docs/sonarqube.md](docs/sonarqube.md) to set it up.
+A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.md](docs/guides/10-sonarqube.md) to set it up.
 
 ## Architecture decision records
 
@@ -50,7 +50,7 @@ ADRs in `docs/adr/` start as `Proposed`. After reviewing one, accept it:
 mise run adr-accept 1
 ```
 
-This sets the status to `Accepted`, updates the date, removes the review note and marks every ADR listed under **Supersedes** as superseded, in the ADR files and in `docs/README.md`.
+This sets the status to `Accepted`, updates the date, removes the review note and marks every ADR listed under **Supersedes** as superseded, in the ADR files and in `docs/adr/README.md`.
 
 ## Ownership
 

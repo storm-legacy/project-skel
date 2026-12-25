@@ -2,7 +2,7 @@
 
 > **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
 
-The project is ready for a [SonarQube](glossary.md) scan, but it is off until you configure it. `mise run sonar` runs it by hand. It is not part of `mise run lint`, so commits never need a server.
+The project is ready for a [SonarQube](../glossary.md) scan, but it is off until you configure it. `mise run sonar` runs it by hand. It is not part of `mise run lint`, so commits never need a server.
 
 ## Setup
 
@@ -26,7 +26,7 @@ cp .env.example .env
 mise run sonar
 ```
 
-6. Print the [quality gate](glossary.md) status, [coverage](glossary.md), every open issue and every [security hotspot](glossary.md) of the last scan as raw JSON from the server:
+6. Print the [quality gate](../glossary.md) status, [coverage](../glossary.md), every open issue and every [security hotspot](../glossary.md) of the last scan as raw JSON from the server:
 
 ```sh
 mise run sonar-issues
@@ -47,6 +47,6 @@ In CI, set `SONAR_HOST_URL` and `SONAR_TOKEN` as secret variables instead of usi
 - `sonar-project.properties` is missing or has an empty `sonar.projectKey`
 - `sonar-project.properties` contains `sonar.token`, `sonar.login` or `sonar.password`
 
-The scan fails when the project does not pass its [quality gate](glossary.md).
+The scan fails when the project does not pass its [quality gate](../glossary.md).
 
-mise loads `.env` for every task and hides the values of variables whose names contain `TOKEN`, `SECRET` or `PASSWORD` in task output. The [secret scan](glossary.md) also blocks commits that contain a token.
+mise loads `.env` for every task and hides the values of variables whose names contain `TOKEN`, `SECRET` or `PASSWORD` in task output. The [secret scan](../glossary.md) also blocks commits that contain a token.

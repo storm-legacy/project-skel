@@ -4,9 +4,6 @@
 
 ## Contents
 
-- [Glossary](glossary.md)
-- [SonarQube](sonarqube.md)
-
-## Architecture decision records
-
-New ADRs start from [the template](adr/template.md).
+- [Guides](guides/README.md) - how to set up and use the project's tools
+- [Architecture decision records](adr/README.md) - the decisions behind the project and its tooling
+- [Glossary](glossary.md) - key terms of the project
