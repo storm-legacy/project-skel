@@ -10,7 +10,7 @@ Proposed
 
 ## Technology
 
-Tests for all new and changed code, with coverage of new code meeting the SonarQube quality gate, or 80% without a server. The rules are AI_06 in `.agents/RULES.md`.
+Tests for all new and changed code, with coverage of new code meeting the SonarQube quality gate, or 80% without a server. The rules are AI.06 in `.agents/RULES.md`.
 
 ## Why
 
