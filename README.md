@@ -6,7 +6,7 @@ This repository is a baseline, not a finished setup. It can and should be adjust
 
 ## Adapting it to a project
 
-- Fill in `LICENSE` with the year and copyright holder, or replace it.
+- Update the year and copyright holder in `LICENSE`, or replace it.
 - Add the project's language tooling to `mise.toml`: formatters, linters and a test runner with a coverage report, each as a `lint:*` or `test` task.
 - Remove what the project does not need, such as the SonarQube scan.
 - Set `sonar.projectKey` in `sonar-project.properties` if the project uses SonarQube.
