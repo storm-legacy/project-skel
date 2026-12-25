@@ -28,6 +28,16 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 The `commit-msg` hook enforces these rules.
 
+## Checks
+
+`mise run lint` runs every check, and the `pre-commit` hook runs it before each commit:
+
+- `lint:links` - links between Markdown files
+- `lint:secrets` - secret scan with Trivy
+- `lint:deps` - dependency scan with Trivy, fails on `HIGH` and `CRITICAL` vulnerabilities
+
+Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
+
 ## Architecture decision records
 
 ADRs in `docs/adr/` start as `Proposed`. After reviewing one, accept it:

@@ -1,0 +1,19 @@
+#!/bin/sh
+#MISE description="Run trivy fs on the repository, skipping git-ignored paths"
+#MISE hide=true
+set -eu
+
+ignored=$(git ls-files -oi --exclude-standard --directory)
+
+while IFS= read -r path; do
+  case $path in
+    '') ;;
+    */) set -- "$@" "--skip-dirs=${path%/}" ;;
+    *) set -- "$@" "--skip-files=$path" ;;
+  esac
+done <<EOF
+$ignored
+EOF
+
+# memory cache avoids lock contention between lint tasks running in parallel
+exec trivy fs --quiet --exit-code 1 --cache-backend memory "$@" .

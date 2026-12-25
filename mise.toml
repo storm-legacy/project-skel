@@ -1,5 +1,6 @@
 [tools]
 lychee = "0.24.2"
+trivy = "0.77.0"
 
 [tasks.init]
 description = "Use the hook tasks in .mise/tasks as git hooks"
@@ -19,3 +20,11 @@ depends = ["lint:*"]
 [tasks."lint:links"]
 description = "Check links between files in Markdown"
 run = "git ls-files -co --exclude-standard '*.md' | xargs lychee --offline --no-progress"
+
+[tasks."lint:secrets"]
+description = "Scan files for secrets with Trivy"
+run = ".mise/tasks/trivy-fs --scanners secret"
+
+[tasks."lint:deps"]
+description = "Scan dependencies for known vulnerabilities with Trivy"
+run = ".mise/tasks/trivy-fs --scanners vuln --severity HIGH,CRITICAL"
