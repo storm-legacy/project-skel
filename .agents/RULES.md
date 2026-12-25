@@ -35,11 +35,12 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Write tests for new and changed code in the same change.
 - Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar` and `mise run sonar-issues`, even when the gate skips the condition for a small change. Without SonarQube, keep it at 80% or more.
 - Point SonarQube at the project's coverage report in `sonar-project.properties`.
+- The repository's own tooling, such as `.mise/` tasks, hooks and helpers, may be left out of tests and coverage. Exclude it from SonarQube with `sonar.coverage.exclusions` in `sonar-project.properties`.
 
 ## AI_07 Dependencies
 
 - Write simple logic yourself instead of adding a dependency. You may copy code from a dependency under an MIT-compatible license, such as MIT, BSD, ISC or Apache-2.0, keeping its copyright notice. Never copy GPL, LGPL, AGPL, MPL, SSPL, BUSL or unlicensed code.
-- Pin every tool, library, image and action to the newest stable release that is at least 14 days old, comes from a project with a release or commit in the last 12 months, has no known vulnerabilities, and is downloaded from the official source with checksum or signature checks where supported. If it fails a check, pin the newest older release that passes.
+- Pin every tool, library, image and action to the newest stable release that is at least 14 days old, comes from a project with a release or commit in the last 12 months, has no known vulnerabilities, and is downloaded from the official source with checksum or signature checks where supported. If it fails a check, pin the newest older release that passes. `mise ls-remote <tool>` lists versions without dates; take release dates from the project's releases, such as `https://api.github.com/repos/<owner>/<repo>/releases`.
 - Never pin pre-releases, nightly builds, `latest`, branches or version ranges.
 - Pin tools in `[tools]` of `mise.toml`, or on the task with `#MISE tools=` when only one opt-in task uses them.
 
