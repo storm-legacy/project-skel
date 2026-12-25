@@ -1,0 +1,53 @@
+#!/bin/sh
+#MISE description="Release the next version from commits, update CHANGELOG.md and tag it"
+#USAGE arg "[level]" default="auto" help="auto, patch, minor or major"
+set -eu
+
+branch=main
+changelog=CHANGELOG.md
+
+fail() {
+  echo "release: $1" >&2
+  echo "see docs/guides/20-versioning.md" >&2
+  exit 1
+}
+
+check_level() {
+  case $1 in
+    auto | patch | minor | major) ;;
+    *) fail "level must be auto, patch, minor or major, got '$1'" ;;
+  esac
+}
+
+check_branch() {
+  [ "$(git branch --show-current)" = "$branch" ] || fail "release from $branch"
+}
+
+check_clean() {
+  [ -z "$(git status --porcelain --untracked-files=no)" ] || fail "commit or stash your changes first"
+}
+
+check_unreleased() {
+  if git rev-parse --quiet --verify "refs/tags/$1" >/dev/null; then
+    fail "$1 already exists, there is nothing to release since"
+  fi
+}
+
+release() {
+  level=${1:-auto}
+  check_level "$level"
+  check_branch
+  check_clean
+
+  version=$(git-cliff --bump "$level" --bumped-version)
+  check_unreleased "$version"
+
+  git-cliff --bump "$level" --output "$changelog"
+  git add "$changelog"
+  git commit --quiet --message "chore(release): $version"
+  git tag --annotate "$version" --message "Release $version"
+
+  echo "released $version, publish it with: git push --follow-tags"
+}
+
+release "$@"

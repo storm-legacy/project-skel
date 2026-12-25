@@ -42,6 +42,10 @@ Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
 
 A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.md](docs/guides/10-sonarqube.md) to set it up.
 
+## Releases
+
+Versions come from commit types. Run `mise run release` on `main`, then `git push --follow-tags`. See [docs/guides/20-versioning.md](docs/guides/20-versioning.md).
+
 ## Architecture decision records
 
 ADRs in `docs/adr/` start as `Proposed`. After reviewing one, accept it:

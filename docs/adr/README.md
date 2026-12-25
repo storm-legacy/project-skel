@@ -13,3 +13,4 @@ New ADRs start from [the template](template.md).
 - [ADR-0007: Lint checks on every commit](0007-lint-on-commit.md) - Proposed
 - [ADR-0008: Optional SonarQube scan](0008-sonarqube.md) - Proposed
 - [ADR-0009: Tests and coverage for new code](0009-tests-and-coverage.md) - Proposed
+- [ADR-0010: Versioning and releases from commits](0010-versioning.md) - Proposed

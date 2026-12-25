@@ -2,6 +2,7 @@ redactions = ["*TOKEN*", "*SECRET*", "*PASSWORD*"]
 
 [tools]
 editorconfig-checker = "4.1.0"
+git-cliff = "2.14.2"
 lychee = "0.24.2"
 shellcheck = "0.12.0"
 trivy = "0.77.0"

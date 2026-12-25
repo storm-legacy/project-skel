@@ -27,6 +27,7 @@ A fixed commit format makes history readable and lets tools derive versions and 
 
 - Headers are at most 72 characters with a lowercase subject.
 - The hook also rejects AI attribution, since the human author owns every commit.
+- Versioning builds on the commit types, see ADR-0010.
 
 ## Supersedes
 
