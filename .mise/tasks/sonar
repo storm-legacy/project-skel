@@ -1,0 +1,9 @@
+#!/bin/sh
+#MISE description="Run a SonarQube scan, needs SONAR_HOST_URL and SONAR_TOKEN"
+#MISE tools={sonar-scanner-cli="8.5.0.16571"}
+set -eu
+
+. .mise/lib/sonar.sh
+
+check_sonar_settings
+exec sonar-scanner "$@"

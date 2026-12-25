@@ -34,6 +34,7 @@ __pycache__/
 # Tooling
 mise.local.toml
 .mise.local.toml
+.scannerwork/
 
 # AI tools. All agent config lives in .agents/
 /.agents/settings.local.json

@@ -40,6 +40,8 @@ The `commit-msg` hook enforces these rules.
 
 Accept a reviewed Trivy finding by adding its ID to `.trivyignore`.
 
+A SonarQube scan is available but off by default. See [docs/sonarqube.md](docs/sonarqube.md) to set it up.
+
 ## Architecture decision records
 
 ADRs in `docs/adr/` start as `Proposed`. After reviewing one, accept it:
