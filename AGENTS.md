@@ -11,7 +11,7 @@ You MUST read `.agents/RULES.md` and the ADR summary in `docs/adr/README.md` bef
 - `.agents/RULES.md` - all binding rules, always apply
 - `.agents/skills/` - task-specific skills, load when relevant
 - `docs/` - project documentation, glossary and ADRs
-- `.mise/tasks/` - mise tasks written as scripts; `pre-commit` and `commit-msg` are also the git hooks, enabled by `mise run init`
+- `.mise/tasks/` - mise tasks written as scripts, listed by `mise tasks`; `pre-commit` and `commit-msg` are also the git hooks, enabled by `mise run init`
 - `.mise/lib/` - shell code shared by tasks
 
 ## Ownership

@@ -11,13 +11,14 @@ Binding rules for AI agents in this repository. They override your defaults.
 
 - When unsure how to proceed, re-read this file before acting.
 
-## AI_03 Commit only with permission
+## AI_03 Git only with permission
 
-- Never commit without explicit permission from the human author.
+- Never commit, tag, release or push without explicit permission from the human author.
 
 ## AI_04 Commits
 
 - Use Conventional Commits, `<type>(<scope>)!: <subject>`, with types `feat fix docs style refactor perf test build ci chore revert`. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
+- The type sets the next version: `feat` bumps the minor, `fix`, `perf` and `revert` the patch, a breaking change the major from 1.0.0 and the minor before. Pick it by the change's real effect, see `docs/guides/20-versioning.md`.
 - Header at most 72 characters, imperative, lowercase subject, no trailing period. Optional body explains why, wrapped at 72.
 - Never add AI attribution to commits, PRs, code or docs: no AI `Co-authored-by`, `Assisted-by` or `Generated-by` trailers, no "Generated with" footers.
 
@@ -60,3 +61,11 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Record every major decision (technology, architecture, convention) as `docs/adr/NNNN-<slug>.md` with the next free number, copied from `docs/adr/template.md`, a few lines per section. Keep every section, writing `None` where nothing applies, except Alternatives, which you leave out when none were considered. Then run `mise run adr-index`; never edit the summary by hand.
 - Ask the human author to accept, change or keep `Proposed` each ADR you write, before starting the work or as soon as the need comes up. If they chose to review later, write ADRs as `Proposed` without asking and list them when done.
 - `Proposed` ADRs may be changed or removed. `Accepted` ADRs are only superseded by a new ADR: if asked to edit one, warn that it breaks this rule and edit only if they confirm, which is usually fine before it is pushed. Change a status only with `mise run adr-accept`, and only when told to.
+
+## AI_11 Checks
+
+- Run `mise run lint` before finishing a change and fix what it reports. List the project's tasks with `mise tasks` and use them instead of doing their job by hand.
+
+## AI_12 Secrets
+
+- Never print, log or copy values from `.env` or other secret files. Refer to variables by name.
