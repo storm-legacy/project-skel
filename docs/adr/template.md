@@ -20,7 +20,7 @@ YYYY-MM-DD
 
 ## Alternatives
 
-- <Option> - <why it was rejected>
+- <Option> - <why it was rejected. Remove this section when no alternatives were considered.>
 
 ## Impact
 
