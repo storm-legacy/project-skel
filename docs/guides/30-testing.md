@@ -1,6 +1,6 @@
 # Testing
 
-The template ships no test runner. Each project adds its own, following the convention below. See [ADR-0012](../adr/0012-test-convention.md).
+The template ships no test runner. Each project adds its own, following the convention below. See [ADR-0005](../adr/0005-tests-and-coverage.md).
 
 ## Test tasks
 

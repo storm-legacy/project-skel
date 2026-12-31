@@ -2,7 +2,7 @@
 
 > **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
 
-Versions follow semantic versioning and live only in annotated git tags named `vX.Y.Z`. No file holds the version. `mise run release` reads the [Conventional Commits](../../CONTRIBUTING.md#commit-messages) since the last tag, picks the next version, writes `CHANGELOG.md`, commits it and tags the commit. See [ADR-0010](../adr/0010-versioning.md).
+Versions follow semantic versioning and live only in annotated git tags named `vX.Y.Z`. No file holds the version. `mise run release` reads the [Conventional Commits](../../CONTRIBUTING.md#commit-messages) since the last tag, picks the next version, writes `CHANGELOG.md`, commits it and tags the commit. See [ADR-0003](../adr/0003-commits-and-releases.md).
 
 ## Bump rules
 
