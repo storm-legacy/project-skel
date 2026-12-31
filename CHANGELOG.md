@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0 - 2026-12-31
+
+### Features
+
+- **agents:** prefer tools over scripts and stop loops
+- **agents:** pin versions after 3 days and by end of life
+- **agents:** require linters and container image scans
+
+### Documentation
+
+- **adr:** merge the ADRs into six and renumber them
 ## v0.2.0 - 2026-12-25
 
 ### Features
