@@ -19,5 +19,7 @@ The registry of [test codes](../glossary.md). Each code names one requirement, a
 
 ## Codes
 
-| Code | Requirement | Status |
-|---|---|---|
+The scenario says what the user does and what must be true afterwards, such as "earn 50 coins, close the app, reopen: still 50". Write it before the code.
+
+| Code | Requirement | Status | Scenario |
+|---|---|---|---|

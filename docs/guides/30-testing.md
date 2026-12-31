@@ -10,6 +10,12 @@ The template ships no test runner. Each project adds its own, following the conv
 - Write the report in the format SonarQube reads for that language, and set its path in `sonar-project.properties`.
 - Each task fails below 80% coverage, using its runner's threshold option.
 
+## Coverage scope
+
+- Measure all source files, including those no test loads. Many runners count only loaded files by default, which hides untested code.
+- Exclude only the repository's own tooling and thin native glue that a test runner cannot execute. Any other exclusion needs the human author's approval.
+- Keep the runner's exclusion list and `sonar.coverage.exclusions` the same.
+
 ## End-to-end tests
 
 - Name the suite `test:e2e`.
@@ -31,7 +37,7 @@ The template ships no test runner. Each project adds its own, following the conv
 - Write `T.SEC.01` in text names, as used by runners such as Vitest, Jest, Go subtests, RSpec and pytest ids.
 - Write `T_SEC_01` in function names, where dots are not allowed.
 - Several tests may carry the same code.
-- Add a new requirement to [the registry](../tests/README.md) with the next free number in its category and status `Active`.
+- Add a new requirement to [the registry](../tests/README.md) with the next free number in its category, status `Active` and an [acceptance scenario](../glossary.md), before writing the code.
 - Mark a dropped requirement `Retired` instead of deleting it. Codes are never changed or reused.
 
 ## Choosing a runner

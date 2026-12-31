@@ -28,6 +28,8 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 The `commit-msg` hook enforces these rules.
 
+Keep commits small: one feature or fix each, with its tests and docs.
+
 ## Checks
 
 `mise run lint` runs every check, and the `pre-commit` hook runs it before each commit:
@@ -49,6 +51,10 @@ A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.
 ## Tests
 
 `mise run test` runs every `test:*` task and writes coverage reports to `coverage/`. The `pre-push` hook runs it before each push, and `mise run release` before each release. The template has no tests; see [docs/guides/30-testing.md](docs/guides/30-testing.md) to add a runner and to use test codes.
+
+## Working with agents
+
+- Ask for one feature at a time, and agree on its scenario in [docs/tests/README.md](docs/tests/README.md) before the code is written.
 
 ## Releases
 

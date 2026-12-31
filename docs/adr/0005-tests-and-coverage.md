@@ -10,13 +10,14 @@ Proposed
 
 ## Technology
 
-Tests for all new and changed code, run as `test:*` tasks under `mise run test`, each writing a native coverage report to `coverage/`. Coverage of new code meets the SonarQube quality gate, or 80% without a server. Requirements get [test codes](../glossary.md) `T.<CATEGORY>.<NN>`, registered in `docs/tests/README.md`, carried in test names and checked by `lint:test-codes`. End-to-end tests may not be skipped when `REQUIRE_E2E=1` is set, as `mise run release` does. The rules are AI.06 in `.agents/RULES.md`.
+Tests for all new and changed code, run as `test:*` tasks under `mise run test`, each writing a native coverage report to `coverage/`. Coverage of new code meets the SonarQube quality gate, or 80% without a server. Requirements get [test codes](../glossary.md) `T.<CATEGORY>.<NN>`, registered in `docs/tests/README.md`, carried in test names and checked by `lint:test-codes`. Each requirement has an acceptance scenario, written before the code. Coverage counts all source files, with a short list of exclusions. End-to-end tests may not be skipped when `REQUIRE_E2E=1` is set, as `mise run release` does. The rules are AI.06 in `.agents/RULES.md`.
 
 ## Why
 
 - **Coverage** - measuring new code keeps the bar reachable for existing projects while stopping untested changes. 80% matches SonarQube's default gate.
 - **Convention** - every project built from the template tests the same way, whatever its language, so agents, hooks and SonarQube find tests and reports in one place.
 - **Test codes** - they trace each requirement to the tests that cover it.
+- **Scenarios** - tests written after the code tend to confirm what it does, not what the user needs.
 - **No silent skips** - a skipped end-to-end suite looks like a pass.
 
 ## Alternatives

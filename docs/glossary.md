@@ -2,6 +2,7 @@
 
 > **Note:** This document was generated automatically. It may contain errors, discrepancies or be hard to read, and requires review by the human author.
 
+- **Acceptance scenario** - a short sequence of user steps and the result that must follow, which shows that a requirement is met. Kept in `docs/tests/README.md`.
 - **ADR** - architecture decision record. A short file in `docs/adr/` that records one major decision, why it was made and what it changes.
 - **Breaking change** - a change that makes existing use of the project stop working. Marked with `!` after the commit type or a `BREAKING CHANGE:` footer.
 - **CI** - continuous integration: checks that run on a server for every push or pull request, such as a GitHub Actions workflow.

@@ -6,6 +6,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 
 - Keep rules short. State the rule, not the reasoning, unless the reason is non-obvious.
 - One `##` section per topic, coded `AI.NN` in sequence. Never change or reuse a code. Cite rules by code.
+- Add a rule only after a real failure, and only if someone can check whether it was followed. Once a check enforces a rule, shorten it to name the check. Both need the human author's approval.
 
 ## AI.02 Consult rules when unsure
 
@@ -21,6 +22,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Use Conventional Commits, `<type>(<scope>)!: <subject>`, with types `feat fix docs style refactor perf test build ci chore revert`. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
 - The type sets the next version: `feat` bumps the minor, `fix`, `perf` and `revert` the patch, a breaking change the major from 1.0.0 and the minor before. Pick it by the change's real effect, see `docs/guides/20-versioning.md`.
 - Header at most 72 characters, imperative, lowercase subject, no trailing period. Optional body explains why, wrapped at 72.
+- Work in small slices: one feature or fix per commit, with its tests and docs. Split larger work and propose the slices before starting.
 - Never add AI attribution to commits, PRs, code or docs: no AI `Co-authored-by`, `Assisted-by` or `Generated-by` trailers, no "Generated with" footers.
 
 ## AI.05 Code style
@@ -28,12 +30,19 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Applies to all code, including scripts and tasks.
 - Write simple code a human can follow with little effort: small units, one responsibility each, easy to extend.
 - Prefer clear names over comments. Comment only a non-obvious why, never what the code does or what you changed.
+- Extract repeated logic or UI on the second copy.
+- Split a unit that mixes concerns, such as a component with timers, business logic and layout.
 - Write scripts and tasks in POSIX `sh`, with code shared by tasks in `.mise/lib/`.
 - Never hard-wrap Markdown: one line per paragraph, list item and blockquote. Indent by multiples of two spaces, so never nest a code block under a numbered list item.
 
 ## AI.06 Tests
 
-- Write tests for new and changed code in the same change. The repository's own tooling, such as `.mise/` tasks, hooks and helpers, may be left out of tests and coverage; exclude it from SonarQube with `sonar.coverage.exclusions`.
+- Write tests for new and changed code in the same change.
+- Before writing a feature, add its requirement to `docs/tests/README.md` with an acceptance scenario, such as "earn 50 coins, close the app, reopen: still 50".
+- Start every bug fix with a test that fails without it.
+- Test each feature through the path the user takes, including the sequence act, leave, return, restart where state is kept.
+- Never count a test of code that production does not call as proof of a requirement.
+- Measure coverage over all source files, including those no test loads. Exclude only the repository's own tooling, such as `.mise/` tasks, hooks and helpers, and thin native glue a test runner cannot execute. Ask before adding any other exclusion. Set exclusions in `sonar.coverage.exclusions` too.
 - Add each suite as a `test:*` task, which `mise run test` runs. It writes its coverage report under `coverage/`, in the format SonarQube reads for the language with the path set in `sonar-project.properties`, and fails below 80% coverage.
 - Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar`, which runs the tests first, and `mise run sonar-issues`, even when the gate skips the condition for a small change.
 - An end-to-end suite that cannot run, such as without a device, skips with a notice. When `REQUIRE_E2E=1` is set, it fails on any skipped test.
@@ -53,6 +62,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Docs live in `docs/`, one folder per kind, such as `guides/`, `adr/`, `plans/` and `tests/`, each with a `README.md` index that links every file with a one-line description. `docs/README.md` links every index and the glossary.
 - Write one topic per file, named `NN-<topic>.md`, and add it to its folder index. The tens digit groups a subject (`10-`, `11-`, then `20-`); `00-` to `09-` are overviews. Indexes, the glossary and ADRs keep their own names.
 - Write short sections in plain words, lists over prose, and link to the glossary instead of redefining terms.
+- Update the docs in the same change as the behaviour they describe, and delete statements that are no longer true.
 - Put this notice right under the title of every file in `docs/`. Never remove it, and do not add it back where the human author removed it.
 
   ```text
@@ -77,6 +87,9 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Add every new check as a `lint:*` task, so `mise run lint` and the `pre-commit` hook run it.
 - When a change introduces a language, framework or config format, add its established linter, and its formatter in check mode where one is commonly used, as `lint:*` tasks in the same change. If none fits, tell the human author.
 - Keep `lint:*` tasks fast enough to run on every commit, offline where possible. Put slow checks in the `pre-push` hook or a separate task.
+- Linters fail on warnings. Where the linter supports it, enable limits on function length and complexity.
+- A project with application code adds a copy-paste detector as `lint:duplicates`.
+- Every committed generated file has a `lint:*` task that regenerates it and fails on a difference, as `lint:adr` does. `CHANGELOG.md` is exempt.
 - A project that builds a container image scans the final image, as built for release, with `trivy image` for vulnerabilities and secrets. Add it as a `scan:image` task that fails on `HIGH` and `CRITICAL` findings, in the same change as the image. Run it after every image build and never publish an image that fails it.
 - Never edit generated files by hand: `mise run release` writes `CHANGELOG.md` and `mise run adr-index` writes `docs/adr/README.md`.
 - Add a Trivy finding to `.trivyignore` only after the human author has reviewed it.
@@ -97,3 +110,26 @@ Binding rules for AI agents in this repository. They override your defaults.
 - During long work, check regularly that recent steps brought new information or progress.
 - Never rerun a failing command unless something relevant changed. After three failed attempts at the same problem, stop, then change the approach or report what you tried and ask if possible.
 - Give every wait, poll and retry a limit.
+
+## AI.15 Evidence and self-review
+
+- Mark an item done only with evidence from this change: a command and its output, or a named test. Reading the code is not evidence.
+- Report skipped, blocked and untested items as such. A skipped check is not a pass.
+- State the scope next to every coverage number: which files it measures and which it excludes.
+- Before handoff, review the full diff as a critic: try to break each feature, fix what breaks, and list what you could not verify.
+
+## AI.16 State and data
+
+- Route every change of a piece of state through one path that also triggers saving and other side effects.
+- Never swallow a storage error. Report it and keep the data for a retry.
+- Back up saved data before replacing or migrating it.
+- Keep each fact in one place. Derive values instead of storing or copying them.
+
+## AI.17 Boundaries
+
+- When a value crosses into a WebView, native module, external service or similar, handle its first value, later changes, failure and not-ready state.
+- Read the library's docs or source for these cases before relying on it.
+
+## AI.18 Specification conflicts
+
+- When documents disagree with each other or with the code, stop and ask. Never pick one silently.
