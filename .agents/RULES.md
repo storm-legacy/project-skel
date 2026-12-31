@@ -116,7 +116,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Mark an item done only with evidence from this change: a command and its output, or a named test. Reading the code is not evidence.
 - Report skipped, blocked and untested items as such. A skipped check is not a pass.
 - State the scope next to every coverage number: which files it measures and which it excludes.
-- Before handoff, review the full diff as a critic: try to break each feature, fix what breaks, and list what you could not verify.
+- Before handoff, review the full diff as a critic: try to break each feature, fix what breaks, and list what you could not verify. For a feature, suggest a fresh session that runs the `review` skill.
 
 ## AI.16 State and data
 

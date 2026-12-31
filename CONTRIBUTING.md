@@ -55,6 +55,7 @@ A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.
 ## Working with agents
 
 - Ask for one feature at a time, and agree on its scenario in [docs/tests/README.md](docs/tests/README.md) before the code is written.
+- Have a fresh session check the result with the `review` skill in `.agents/skills/review/`. The session that wrote the code tends to confirm its own assumptions.
 
 ## Releases
 
