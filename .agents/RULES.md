@@ -42,7 +42,8 @@ Binding rules for AI agents in this repository. They override your defaults.
 ## AI.07 Dependencies
 
 - Write simple logic yourself instead of adding a dependency. You may copy code from a dependency under an MIT-compatible license, such as MIT, BSD, ISC or Apache-2.0, keeping its copyright notice. Never copy GPL, LGPL, AGPL, MPL, SSPL, BUSL or unlicensed code.
-- Pin every tool, library, image and action to the newest stable release that is at least 14 days old, comes from a project with a release or commit in the last 12 months, has no known vulnerabilities, and is downloaded from the official source with checksum or signature checks where supported. If it fails a check, pin the newest older release that passes. `mise ls-remote <tool>` lists versions without dates; take release dates from the project's releases, such as `https://api.github.com/repos/<owner>/<repo>/releases`.
+- Pin every tool, library, image and action to the newest stable release that is at least 3 days old, comes from a project with a release or commit in the last 12 months, has no known vulnerabilities, and is downloaded from the official source with checksum or signature checks where supported. If it fails a check, pin the newest older release that passes. `mise ls-remote <tool>` lists versions without dates; take release dates from the project's releases, such as `https://api.github.com/repos/<owner>/<repo>/releases`.
+- Do not settle for the minimum or recommended version a document names. When a project maintains several release lines, compare their end-of-life dates, such as on `https://endoflife.date`, and pin the newest passing release of the line supported the longest. Never pin a line past its end of life.
 - Never pin pre-releases, nightly builds, `latest`, branches or version ranges.
 - Pin tools in `[tools]` of `mise.toml`, or on the task with `#MISE tools=` when only one opt-in task uses them.
 
