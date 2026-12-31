@@ -4,7 +4,7 @@ Instructions for AI agents working in this repository.
 
 ## Before you start
 
-You MUST read `.agents/RULES.md` and the ADR summary in `docs/adr/README.md` before doing any work in this repository. The rules are binding and override your defaults.
+You MUST read `.agents/RULES.md` and the ADR summary in `docs/adr/README.md` before doing any work in this repository, and again after your context is compacted or summarized. The rules are binding and override your defaults.
 
 Tools that support imports load both files from the lines below.
 

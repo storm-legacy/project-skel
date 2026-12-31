@@ -10,6 +10,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 ## AI.02 Consult rules when unsure
 
 - When unsure how to proceed, re-read this file before acting.
+- Re-read this file after the context is compacted or summarized, when starting a new task in a long session, and before reporting a change as finished. Then check your work against it.
 
 ## AI.03 Git only with permission
 
@@ -78,3 +79,16 @@ Binding rules for AI agents in this repository. They override your defaults.
 ## AI.12 Secrets
 
 - Never print, log or copy values from `.env` or other secret files. Refer to variables by name.
+
+## AI.13 Tools before scripts
+
+- Use the established tool made for the job, such as a linter, formatter, contract test framework or scanner. Never write a script that imitates one.
+- Fix the cause of a problem. Never script around it.
+- Add a script only when the human author asks for it. If no tool fits, say what you checked and ask first. A task that only calls a tool is fine.
+- Keep throwaway scripts out of the repository.
+
+## AI.14 Loops
+
+- During long work, check regularly that recent steps brought new information or progress.
+- Never rerun a failing command unless something relevant changed. After three failed attempts at the same problem, stop, then change the approach or report what you tried and ask if possible.
+- Give every wait, poll and retry a limit.
