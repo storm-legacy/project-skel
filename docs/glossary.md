@@ -7,6 +7,7 @@
 - **CI** - continuous integration: checks that run on a server for every push or pull request, such as a GitHub Actions workflow.
 - **Coverage** - the share of code lines that tests run, measured by the project's coverage tool from a test run.
 - **Dependency scan** - a check of the project's dependencies, read from lockfiles and manifests, against databases of known vulnerabilities. Run by `mise run lint:deps`.
+- **End-to-end test** - a test that drives the whole running application the way a user does. Run by `test:e2e` in projects that have one.
 - **End of life (EOL)** - the date after which a release line, such as a major version, no longer gets fixes, including security fixes.
 - **Image scan** - a check of a built container image, including its base image and system packages, for known vulnerabilities and secrets. Run by `mise run scan:image` in projects that build an image.
 - **Long-term support (LTS)** - a release line its project commits to supporting for longer than its other lines, usually years.

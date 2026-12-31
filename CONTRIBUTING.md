@@ -48,7 +48,7 @@ A SonarQube scan is available but off by default. See [docs/guides/10-sonarqube.
 
 ## Tests
 
-`mise run test` runs every `test:*` task and writes coverage reports to `coverage/`. The `pre-push` hook runs it before each push. The template has no tests; see [docs/guides/30-testing.md](docs/guides/30-testing.md) to add a runner and to use test codes.
+`mise run test` runs every `test:*` task and writes coverage reports to `coverage/`. The `pre-push` hook runs it before each push, and `mise run release` before each release. The template has no tests; see [docs/guides/30-testing.md](docs/guides/30-testing.md) to add a runner and to use test codes.
 
 ## Releases
 

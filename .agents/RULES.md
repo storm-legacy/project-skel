@@ -36,6 +36,7 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Write tests for new and changed code in the same change. The repository's own tooling, such as `.mise/` tasks, hooks and helpers, may be left out of tests and coverage; exclude it from SonarQube with `sonar.coverage.exclusions`.
 - Add each suite as a `test:*` task, which `mise run test` runs. It writes its coverage report under `coverage/`, in the format SonarQube reads for the language with the path set in `sonar-project.properties`, and fails below 80% coverage.
 - Coverage of new code must meet the SonarQube quality gate, checked with `mise run sonar`, which runs the tests first, and `mise run sonar-issues`, even when the gate skips the condition for a small change.
+- An end-to-end suite that cannot run, such as without a device, skips with a notice. When `REQUIRE_E2E=1` is set, it fails on any skipped test.
 - A test that checks a requirement carries the requirement's code from `docs/tests/README.md` in its name: `T.SEC.01` in text names, `T_SEC_01` in function names. Add a new requirement there with the next free number in its category; mark a dropped one `Retired` and never reuse its code.
 - Before choosing a test runner or coverage tool, research the popular, actively maintained, stable options used by large projects, and ask the human author when unsure.
 

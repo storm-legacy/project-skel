@@ -32,6 +32,7 @@ Conventional Commits, checked by the `commit-msg` hook, with the rules in AI.04 
 - Breaking changes bump the minor below 1.0.0 and the major from 1.0.0, as semantic versioning expects.
 - `mise run release major` cuts `v1.0.0`, the first production release.
 - Releases are cut from `main` and pushed with `git push --follow-tags`.
+- `mise run release` runs the tests first, as ADR-0005 describes, and stops when they fail.
 - Steps are described in `docs/guides/20-versioning.md`.
 
 ## Supersedes

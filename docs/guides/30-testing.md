@@ -10,11 +10,19 @@ The template ships no test runner. Each project adds its own, following the conv
 - Write the report in the format SonarQube reads for that language, and set its path in `sonar-project.properties`.
 - Each task fails below 80% coverage, using its runner's threshold option.
 
+## End-to-end tests
+
+- Name the suite `test:e2e`.
+- When it cannot run, such as without a device or browser, it skips with a notice.
+- When `REQUIRE_E2E=1` is set, it fails on any skipped test. `mise run release` sets it, and CI should too.
+- Run it yourself with `REQUIRE_E2E=1 mise run test`.
+
 ## When tests run
 
 - The `pre-push` hook runs `mise run test`, so untested code does not leave your machine.
 - `mise run sonar` runs `mise run test` first, so the uploaded coverage matches the scanned code.
-- While no `test:*` task exists, both skip the tests with a notice.
+- `mise run release` runs `mise run test` with `REQUIRE_E2E=1` before it writes anything.
+- While no `test:*` task exists, all three skip the tests with a notice.
 - `mise run lint` and the `pre-commit` hook do not run tests, so commits stay fast.
 
 ## Test codes

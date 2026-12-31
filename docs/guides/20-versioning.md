@@ -46,3 +46,4 @@ Below 1.0.0 the major version never changes on its own. Cut the first production
 - tracked files have uncommitted changes
 - no commit since the last tag calls for a release
 - the level is not `auto`, `patch`, `minor` or `major`
+- a test fails, or an end-to-end test is skipped, see [the testing guide](30-testing.md#end-to-end-tests). While no `test:*` task exists, it releases with a notice

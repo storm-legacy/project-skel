@@ -1,7 +1,9 @@
 #!/bin/sh
-#MISE description="Release the next version from commits, update CHANGELOG.md and tag it"
+#MISE description="Run the tests, then release the next version from commits, update CHANGELOG.md and tag it"
 #USAGE arg "[level]" default="auto" help="auto, patch, minor or major"
 set -eu
+
+. .mise/lib/tests.sh
 
 branch=main
 changelog=CHANGELOG.md
@@ -33,6 +35,14 @@ check_unreleased() {
   fi
 }
 
+run_tests() {
+  if has_test_tasks; then
+    REQUIRE_E2E=1 mise run test || fail "the tests failed"
+  else
+    echo "release: no tests configured, releasing without tests" >&2
+  fi
+}
+
 release() {
   level=${1:-auto}
   check_level "$level"
@@ -41,6 +51,7 @@ release() {
 
   version=$(git-cliff --bump "$level" --bumped-version)
   check_unreleased "$version"
+  run_tests
 
   git-cliff --bump "$level" --output "$changelog"
   git add "$changelog"
