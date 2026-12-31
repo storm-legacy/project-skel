@@ -8,6 +8,7 @@
 - **Coverage** - the share of code lines that tests run, measured by the project's coverage tool from a test run.
 - **Dependency scan** - a check of the project's dependencies, read from lockfiles and manifests, against databases of known vulnerabilities. Run by `mise run lint:deps`.
 - **End of life (EOL)** - the date after which a release line, such as a major version, no longer gets fixes, including security fixes.
+- **Image scan** - a check of a built container image, including its base image and system packages, for known vulnerabilities and secrets. Run by `mise run scan:image` in projects that build an image.
 - **Long-term support (LTS)** - a release line its project commits to supporting for longer than its other lines, usually years.
 - **Maintenance period** - the later part of a release line's support, after active development ends, when it gets only important bug fixes and security fixes, but no new features.
 - **New code** - code added or changed since the baseline SonarQube compares against, such as the previous version. The default quality gate checks only new code.

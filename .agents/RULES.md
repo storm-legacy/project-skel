@@ -74,6 +74,9 @@ Binding rules for AI agents in this repository. They override your defaults.
 - Run `mise run lint` before finishing a change and fix what it reports. `mise run lint-staged` checks only staged files.
 - Use the project's tasks, listed by `mise tasks`, instead of doing their job by hand. Run them with `mise run`, not directly.
 - Add every new check as a `lint:*` task, so `mise run lint` and the `pre-commit` hook run it.
+- When a change introduces a language, framework or config format, add its established linter, and its formatter in check mode where one is commonly used, as `lint:*` tasks in the same change. If none fits, tell the human author.
+- Keep `lint:*` tasks fast enough to run on every commit, offline where possible. Put slow checks in the `pre-push` hook or a separate task.
+- A project that builds a container image scans the final image, as built for release, with `trivy image` for vulnerabilities and secrets. Add it as a `scan:image` task that fails on `HIGH` and `CRITICAL` findings, in the same change as the image. Run it after every image build and never publish an image that fails it.
 - Never edit generated files by hand: `mise run release` writes `CHANGELOG.md` and `mise run adr-index` writes `docs/adr/README.md`.
 - Add a Trivy finding to `.trivyignore` only after the human author has reviewed it.
 
